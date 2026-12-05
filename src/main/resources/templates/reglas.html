@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reglas y aclaraciones — Creature Nexus</title>
+  <link rel="stylesheet" th:href="@{/css/creature-nexus.css}">
+</head>
+
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" th:href="@{/}">
+        <span class="marca-simbolo" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        Creature Nexus
+      </a>
+
+      <nav class="nav-principal" aria-label="Navegación principal">
+        <a class="nav-enlace" th:href="@{/}">Inicio</a>
+        <a class="nav-enlace" th:href="@{/cartas}">Cartas</a>
+        <a class="nav-enlace" th:href="@{/mazos}">Mazos</a>
+        <a class="nav-enlace" th:href="@{/partida}">Nueva partida</a>
+        <a class="nav-enlace" th:href="@{/historial}">Historial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <section class="encabezado">
+        <div>
+          <ul class="migas">
+            <li><a th:href="@{/}">Inicio</a></li>
+            <li>Reglas</li>
+          </ul>
+
+          <h1>Reglas y aclaraciones</h1>
+          <p>
+            Aprende cómo funcionan los elementos, las rondas y las partidas
+            antes de enfrentarte a tus rivales.
+          </p>
+        </div>
+      </section>
+
+      <!-- Ventajas elementales -->
+      <section class="seccion tablero" id="ventajas-elementales">
+        <div class="seccion-titulo">
+          <h2>1. Ventajas elementales</h2>
+          <p>Conoce las relaciones entre los tres elementos.</p>
+        </div>
+
+        <p>
+          Las criaturas pertenecen a tres elementos:
+          <strong>Fuego</strong>, <strong>Agua</strong> o
+          <strong>Planta</strong>. Cada elemento tiene ventaja sobre otro:
+        </p>
+
+        <ul class="reglas-mesa">
+          <li>
+            <span class="elemento es-fuego">Fuego</span>
+            <strong>vence a</strong>
+            <span class="elemento es-planta">Planta</span>
+          </li>
+          <li>
+            <span class="elemento es-planta">Planta</span>
+            <strong>vence a</strong>
+            <span class="elemento es-agua">Agua</span>
+          </li>
+          <li>
+            <span class="elemento es-agua">Agua</span>
+            <strong>vence a</strong>
+            <span class="elemento es-fuego">Fuego</span>
+          </li>
+        </ul>
+
+        <div class="aviso aviso-exito">
+          <strong>Bonus elemental: +3 puntos</strong>
+          <p>
+            Si tu criatura tiene ventaja sobre la criatura rival,
+            obtiene 3 puntos adicionales en esa ronda. Si no tiene
+            ventaja, no recibe puntos extra.
+          </p>
+        </div>
+      </section>
+
+      <!-- Resolución de ronda -->
+      <section class="seccion tablero" id="resolucion-ronda">
+        <div class="seccion-titulo">
+          <h2>2. Cómo se resuelve cada ronda</h2>
+          <p>Así se calcula quién gana cada enfrentamiento.</p>
+        </div>
+
+        <p>
+          En cada ronda se calcula la puntuación de ambas criaturas
+          utilizando su <strong>ataque</strong>, su <strong>defensa</strong>
+          y su <strong>elemento</strong>.
+        </p>
+
+        <ol class="pasos">
+          <li>
+            <strong>Sumar las estadísticas</strong>
+            Se suman el ataque y la defensa de la criatura.
+          </li>
+          <li>
+            <strong>Aplicar el bonus elemental</strong>
+            Se añaden 3 puntos si la criatura tiene ventaja elemental.
+            En caso contrario, se añaden 0 puntos.
+          </li>
+          <li>
+            <strong>Comparar las puntuaciones</strong>
+            La criatura con la puntuación total más alta gana la ronda.
+            Si ambas obtienen la misma puntuación, se produce un empate.
+          </li>
+        </ol>
+
+        <div class="nota">
+          <p>
+            Al terminar cada ronda se muestra el resultado y una explicación
+            con las cartas jugadas, sus estadísticas, la ventaja elemental
+            y el motivo de la victoria o el empate.
+          </p>
+        </div>
+      </section>
+
+      <!-- Desarrollo de partida -->
+      <section class="seccion tablero" id="desarrollo-partida">
+        <div class="seccion-titulo">
+          <h2>3. Rondas, cartas y victoria final</h2>
+          <p>Todo lo que debes saber durante una partida.</p>
+        </div>
+
+        <ul class="reglas">
+          <li>
+            <span>
+              <strong>Duración de la partida</strong>
+              <span class="texto-secundario">
+                Al empezar eliges la duración.
+              </span>
+            </span>
+            <span class="etiqueta etiqueta-oro">3, 5 o 7 rondas</span>
+          </li>
+
+          <li>
+            <span>
+              <strong>Mano inicial y mazo rival</strong>
+              <span class="texto-secundario">
+                Recibes 3 cartas al azar de tu mazo personal válido.
+                El ordenador utiliza uno de sus mazos predefinidos,
+                elegido al azar. Puedes ver su nombre, pero no sus
+                cartas hasta que las juegue.
+              </span>
+            </span>
+          </li>
+
+          <li>
+            <span>
+              <strong>Descartes y robo</strong>
+              <span class="texto-secundario">
+                Cada carta jugada se descarta y no vuelve a utilizarse
+                durante esa partida. Si quedan cartas en tu mazo,
+                robas para reponer tu mano.
+              </span>
+            </span>
+          </li>
+
+          <li>
+            <span>
+              <strong>Ganador de la partida</strong>
+              <span class="texto-secundario">
+                Gana quien consiga más rondas ganadas al terminar
+                la partida. Si ambos tienen el mismo número de
+                victorias, la partida termina en empate.
+              </span>
+            </span>
+            <span class="etiqueta">Las rondas empatadas no puntúan</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Aclaraciones -->
+      <section class="seccion tablero" id="aclaraciones-historial">
+        <div class="seccion-titulo">
+          <h2>4. Aclaraciones importantes</h2>
+          <p>Información adicional sobre el funcionamiento del juego.</p>
+        </div>
+
+        <ul class="reglas">
+          <li>
+            <span>
+              <strong>Partidas abandonadas</strong>
+              <span class="texto-secundario">
+                Si abandonas antes de terminar todas las rondas,
+                la partida no se guarda en el historial.
+              </span>
+            </span>
+          </li>
+
+          <li>
+            <span>
+              <strong>Nombres en el historial</strong>
+              <span class="texto-secundario">
+                El historial guarda los nombres de los mazos tal
+                como estaban al acabar la partida, aunque después
+                los edites o los elimines.
+              </span>
+            </span>
+          </li>
+
+          <li>
+            <span>
+              <strong>Control en el servidor</strong>
+              <span class="texto-secundario">
+                Las reglas, el control de las cartas y las
+                validaciones se ejecutan en el servidor.
+              </span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <div class="encabezado-acciones" style="margin-top: 32px;">
+        <a class="boton boton-principal" th:href="@{/}">Volver al inicio</a>
+        <a class="boton" th:href="@{/mazos}">Ver mis mazos</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <span>Creature Nexus</span>
+      <span>Reglas del juego</span>
+    </div>
+  </footer>
+
+</body>
+
+</html>

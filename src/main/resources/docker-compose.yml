@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:9.7
+    container_name: mysql-nexus
+    restart: unless-stopped
+    environment:
+      MYSQL_USER: josema
+      MYSQL_PASSWORD: P@ssw0rd
+      MYSQL_ROOT_PASSWORD: P@ssw0rd
+      MYSQL_DATABASE: creature_nexus
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-nexus-data:/var/lib/mysql
+
+volumes:
+  mysql-nexus-data:

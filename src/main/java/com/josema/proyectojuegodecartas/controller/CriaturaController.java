@@ -1,0 +1,83 @@
+package com.josema.proyectojuegodecartas.controller;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.lang.ProcessBuilder.Redirect;
+import java.lang.annotation.ElementType;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import lombok.AllArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.josema.proyectojuegodecartas.entities.Criatura;
+import com.josema.proyectojuegodecartas.entities.Elemento;
+import com.josema.proyectojuegodecartas.repositories.CriaturaRepository;
+import com.josema.proyectojuegodecartas.services.CriaturaService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+@Controller
+@AllArgsConstructor
+@RequestMapping("/cartas")
+public class CriaturaController {
+    private CriaturaService criaserv;
+
+    @GetMapping("")
+    public String filtrarElemento(@RequestParam(required = false) String tipo, Model model) {
+        model.addAttribute("tipo", tipo);
+
+        if (tipo == null) {
+            model.addAttribute("criaturas", criaserv.obtenerCriaturas());
+            return "cartas";
+        }
+
+        model.addAttribute("criaturas", criaserv.filtrarPorElemento(Elemento.valueOf(tipo.toUpperCase())));
+        return "cartas";
+
+    }
+
+    @GetMapping("/formulario")
+    public String getFormularioCriaturas(Model model) {
+        model.addAttribute("criatura", new Criatura());
+        return "formulario-carta";
+    }
+
+    @PostMapping("/guardar")
+    public String postGuardar(@ModelAttribute("criatura") Criatura criatura, Model model,
+            @RequestParam("imagenArchivo") MultipartFile imagenArchivo,
+            RedirectAttributes redirect) throws IOException {
+
+        if (!imagenArchivo.isEmpty()) {
+            String nombreimagen = imagenArchivo.getOriginalFilename();
+            Path ruta = Paths.get("src/main/resources/static/img/criaturas");
+            Path rutaImagen = ruta.resolve(nombreimagen);
+
+            try {
+                Files.copy(imagenArchivo.getInputStream(), rutaImagen, StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException e) {
+                e.printStackTrace();
+                redirect.addFlashAttribute("mensaje", "Error al guardar la imagen");
+                return "redirect:/formulario";
+            }
+
+            criatura.setImagen("/img/criaturas/" + nombreimagen);
+
+        }
+
+        criaserv.guardarCriatura(criatura);
+
+        return "redirect:/cartas";
+    }
+
+}
