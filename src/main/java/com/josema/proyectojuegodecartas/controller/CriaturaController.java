@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.Optional;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -80,4 +82,34 @@ public class CriaturaController {
         return "redirect:/cartas";
     }
 
+    @PostMapping("/eliminar/{criaturaID}")
+    public String eliminarCriatura(@PathVariable Long criaturaID) {
+
+        criaserv.eliminarCriatura(criaturaID);
+
+        return "redirect:/cartas";
+    }
+
+    @GetMapping("/editar/{id}")
+    public String getEditarCriaturas(@PathVariable Long id, Model model) {
+
+        Optional<Criatura> criaturabuscada = criaserv.obtenerCriaturasId(id);
+
+        if (criaturabuscada.isPresent()) {
+            model.addAttribute("criatura", criaturabuscada.get());
+        }else{
+            return "redirect:/cartas";
+        }
+
+        return "formulario-carta";
+    }
+
+    @PostMapping("/editar")
+    public String postEditarCriaturas(@ModelAttribute Criatura criatura, @RequestParam MultipartFile  imagenArchivo) {
+        
+        criaserv.editarCriatura(criatura, imagenArchivo);
+        
+        return "redirect:/cartas";
+    }
+    
 }

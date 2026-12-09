@@ -17,15 +17,15 @@
   <!-- Cabecera común (candidata a fragmento). Solo cambia el enlace con es-actual. -->
   <header class="cabecera">
     <div class="contenedor cabecera-interior">
-      <a class="marca" href="inicio.html">
+      <a class="marca" th:href="@{/}">
         <span class="marca-simbolo" aria-hidden="true"><span></span><span></span><span></span></span>
         Creature Nexus
       </a>
       <nav class="nav-principal" aria-label="Navegación principal">
-        <a class="nav-enlace es-actual" href="cartas.html" aria-current="page">Cartas</a>
-        <a class="nav-enlace" href="mazos.html">Mazos</a>
-        <a class="nav-enlace" href="nueva-partida.html">Jugar</a>
-        <a class="nav-enlace" href="historial.html">Historial</a>
+        <a class="nav-enlace es-actual" th:href="@{/cartas}" aria-current="page">Cartas</a>
+        <a class="nav-enlace" th:href="@{/mazos}">Mazos</a>
+        <a class="nav-enlace" th:href="@{/partida}">Jugar</a>
+        <a class="nav-enlace" th:href="@{/partida/historial}">Historial</a>
       </nav>
     </div>
   </header>
@@ -39,7 +39,7 @@
             ningún mazo.</p>
         </div>
         <div class="encabezado-acciones">
-          <a class="boton boton-principal" href="formulario-carta.html">Nueva criatura</a>
+          <a class="boton boton-principal" th:href="@{/cartas/formulario}">Nueva criatura</a>
         </div>
       </div>
 
@@ -94,10 +94,10 @@
               <span th:each="mazo : ${criatura.mazos}" th:text="${mazo.nombre}">
               </span>
             </span>
-            <a class="boton boton-peq" href="formulario-carta.html" th:unless="${!criatura.mazos.isEmpty()}">Editar</a>
+            <a class="boton boton-peq" th:href="@{/cartas/editar/{id}(id = ${criatura.id})}" th:unless="${!criatura.mazos.isEmpty()}">Editar</a>
             <!-- El servidor debe comprobar de nuevo que la carta no está en ningún mazo.
                  Conviene pedir confirmación antes de borrar. -->
-            <form action="#" method="post" th:unless="${!criatura.mazos.isEmpty()}">
+            <form th:action="@{/cartas/eliminar/{criaturaID}(criaturaID = ${criatura.id})}" method="post">
               <button class="boton boton-peq boton-peligro" type="submit">Eliminar</button>
             </form>
           </div>
@@ -109,7 +109,7 @@
       <div class="estado-vacio" hidden>
         <h3>No hay criaturas de este elemento</h3>
         <p>Elige otro filtro o crea una criatura nueva.</p>
-        <a class="boton boton-principal" href="formulario-carta.html">Nueva criatura</a>
+        <a class="boton boton-principal" th:href="@{/cartas/formulario}">Nueva criatura</a>
       </div>
     </div>
   </main>
@@ -118,7 +118,7 @@
   <footer class="pie">
     <div class="contenedor pie-interior">
       <span>Creature Nexus, edición de aula</span>
-      <span>Maqueta HTML: la lógica de servidor está pendiente de implementar.</span>
+      <span>Juego de cartas desarollado con Spring Boot</span>
     </div>
   </footer>
 </body>

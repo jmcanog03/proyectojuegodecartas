@@ -7,7 +7,7 @@
   <title>Nueva partida · Creature Nexus</title>
   <!-- Ruta relativa para abrir la maqueta desde la carpeta templates.
        En Spring Boot, la ruta pública es /css/creature-nexus.css. -->
-  <link rel="stylesheet" href="../static/css/creature-nexus.css">
+  <link rel="stylesheet" th:href="@{/css/creature-nexus.css}">
 </head>
 <body>
   <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
@@ -15,15 +15,15 @@
   <!-- Cabecera común (candidata a fragmento). Solo cambia el enlace con es-actual. -->
   <header class="cabecera">
     <div class="contenedor cabecera-interior">
-      <a class="marca" href="inicio.html">
+      <a class="marca" th:href="@{/}">
         <span class="marca-simbolo" aria-hidden="true"><span></span><span></span><span></span></span>
         Creature Nexus
       </a>
       <nav class="nav-principal" aria-label="Navegación principal">
-        <a class="nav-enlace" href="cartas.html">Cartas</a>
-        <a class="nav-enlace" href="mazos.html">Mazos</a>
-        <a class="nav-enlace es-actual" href="nueva-partida.html" aria-current="page">Jugar</a>
-        <a class="nav-enlace" href="historial.html">Historial</a>
+        <a class="nav-enlace" th:href="@{/cartas}">Cartas</a>
+        <a class="nav-enlace" th:href="@{/mazos}">Mazos</a>
+        <a class="nav-enlace es-actual" th:href="@{/partida}" aria-current="page">Jugar</a>
+        <a class="nav-enlace" th:href="@{/partida/historial}">Historial</a>
       </nav>
     </div>
   </header>
@@ -44,26 +44,26 @@
 
       <div class="formulario-con-lateral">
         <section class="tablero" aria-label="Datos de la partida">
-          <form action="#" method="post" novalidate>
+          <form th:action="@{/partida/iniciar}" method="post" novalidate th:if="${!mazos.isEmpty()}" th:object="${nuevapartidadto}">
             <div class="campo-grupo">
               <label for="alias">Tu alias</label>
-              <input class="campo" type="text" id="alias" name="alias" maxlength="50" autocomplete="nickname" aria-describedby="ayuda-alias error-alias">
+              <input class="campo" th:field="*{alias}"  type="text" id="alias" name="alias" maxlength="50" autocomplete="nickname" aria-describedby="ayuda-alias error-alias">
               <p class="ayuda" id="ayuda-alias">Aparecerá en el resultado y en el historial.</p>
               <p class="error-campo" id="error-alias" hidden>Indica un alias.</p>
             </div>
             <div class="campo-grupo">
               <label for="mazoId">Tu mazo</label>
               <!-- Opción ilustrativa: los datos iniciales no tienen mazos personales. -->
-              <select class="campo" id="mazoId" name="mazoId" aria-describedby="ayuda-mazo error-mazo">
+              <select  th:field="*{mazoId}"  class="campo" id="mazoId" name="mazoId" aria-describedby="ayuda-mazo error-mazo">
                 <option value="">Selecciona uno de tus mazos</option>
-                <option value="1">Viajeros del Alba (ejemplo)</option>
+                <option th:each="mazo : ${mazos}" th:value="${mazo.id}" th:text="${mazo.nombre}"></option>
               </select>
               <p class="ayuda" id="ayuda-mazo">Solo aparecen tus mazos personales.</p>
               <p class="error-campo" id="error-mazo" hidden>Elige un mazo válido.</p>
             </div>
             <div class="campo-grupo">
               <label for="numeroRondas">Tipo de partida</label>
-              <select class="campo" id="numeroRondas" name="numeroRondas" aria-describedby="ayuda-rondas error-rondas">
+              <select class="campo"  th:field="*{numeroRondas}" id="numeroRondas" name="numeroRondas" aria-describedby="ayuda-rondas error-rondas">
                 <option value="3">Partida corta · 3 rondas</option>
                 <option value="5" selected>Partida normal · 5 rondas</option>
                 <option value="7">Partida larga · 7 rondas</option>
@@ -72,15 +72,15 @@
               <p class="error-campo" id="error-rondas" hidden>Selecciona 3, 5 o 7 rondas.</p>
             </div>
             <div class="form-acciones">
-              <a class="boton" href="mazos.html">Ver mis mazos</a>
+              <a class="boton" th:href="@{/mazos}">Ver mis mazos</a>
               <button class="boton boton-principal" type="submit">¡A jugar!</button>
             </div>
           </form>
           <!-- Sustituye al formulario cuando no hay mazos personales. -->
-          <div class="estado-vacio" hidden>
+          <div class="estado-vacio" th:if="${mazos.isEmpty()}">
             <h3>Necesitas un mazo para jugar</h3>
             <p>Crea un mazo de ocho cartas y vuelve aquí.</p>
-            <a class="boton boton-principal" href="formulario-mazo.html">Nuevo mazo</a>
+            <a class="boton boton-principal" th:href="@{/mazos/formulario}">Nuevo mazo</a>
           </div>
         </section>
 

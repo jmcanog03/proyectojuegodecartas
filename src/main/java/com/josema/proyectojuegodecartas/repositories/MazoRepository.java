@@ -14,4 +14,6 @@ import java.util.List;
 public interface MazoRepository extends JpaRepository <Mazo,Long>{
 
     List<Mazo> findByPredefinidoFalse();
+
+    List<Mazo> findByPredefinidoTrue();
 }

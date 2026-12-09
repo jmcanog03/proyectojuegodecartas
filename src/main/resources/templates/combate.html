@@ -8,22 +8,22 @@
 <title>Ronda 2 de 5 &middot; Creature Nexus</title>
 <!-- Ruta relativa para abrir la maqueta desde la carpeta templates.
        En Spring Boot, la ruta pública es /css/creature-nexus.css. -->
-<link href="../static/css/creature-nexus.css" rel="stylesheet"/>
+<link rel="stylesheet" th:href="@{/css/creature-nexus.css}">
 </head>
 <body class="pantalla-combate">
 <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
 <!-- Cabecera común (candidata a fragmento). Solo cambia el enlace con es-actual. -->
 <header class="cabecera">
 <div class="contenedor cabecera-interior">
-<a class="marca" href="inicio.html">
+<a class="marca"  th:href="@{/}">
 <span aria-hidden="true" class="marca-simbolo"><span></span><span></span><span></span></span>
         Creature Nexus
       </a>
 <nav aria-label="Navegaci&oacute;n principal" class="nav-principal">
-<a class="nav-enlace" href="cartas.html">Cartas</a>
-<a class="nav-enlace" href="mazos.html">Mazos</a>
-<a aria-current="page" class="nav-enlace es-actual" href="nueva-partida.html">Jugar</a>
-<a class="nav-enlace" href="historial.html">Historial</a>
+<a class="nav-enlace" th:href="@{/cartas}">Cartas</a>
+<a class="nav-enlace" th:href="@{/mazos}">Mazos</a>
+<a aria-current="page" class="nav-enlace es-actual"  th:href="@{/partida}">Jugar</a>
+<a class="nav-enlace"  th:href="@{/partida/historial}">Historial</a>
 </nav>
 </div>
 </header>
@@ -31,32 +31,31 @@
 <div class="contenedor">
 <div class="encabezado">
 <div>
-<h1>Ronda 2 de 5</h1>
-<p>Elige una carta de tu mano para disputar la siguiente ronda. El ordenador jugar&aacute; una carta de su mazo.</p>
+<h1 th:text="'Ronda' + ${session.rondaActual} + ' de ' + ${session.numeroRondas}"></h1>
+<p>Elige una carta de tu mano para disputar la ronda actual .El ordenador jugar&aacute; una carta de su mazo.</p>
 </div>
 </div>
 <!-- Estado ilustrativo tras la primera ronda. -->
 <section aria-label="Marcador" class="tablero marcador-partida">
 <div class="contrincante">
-<strong>Alex</strong>
-<span>Viajeros del Alba</span>
+<strong th:text="${session.alias}"></strong>
+<span th:text="${session.mazo.nombre}"></span>
 </div>
 <div aria-label="Alex 1, ordenador 0" class="marcador">
-<span>1</span><span aria-hidden="true" class="marcador-separador">&ndash;</span><span>0</span>
+<span th:text="${session.rondasGanadasJugador}"></span> <span th:text="${session.rondasGanadasOrdenador}"></span>
 </div>
 <div class="contrincante contrincante-derecha">
 <strong>Ordenador</strong>
-<span>Furia Elemental</span>
+<span th:text="${session.mazoOrdenador.nombre}"></span>
 </div>
 <!-- Maqueta de una partida de 5 rondas. En la aplicación genera 3, 5 o 7 fichas
              según el número de rondas seleccionado. Estados: ronda-ganada,
              ronda-perdida, ronda-empate, ronda-actual o ninguna (pendiente). -->
 <ol aria-label="Rondas" class="rondas">
-<li class="ronda ronda-ganada">1<span class="solo-lectores">: ganada</span></li>
-<li aria-current="step" class="ronda ronda-actual">2<span class="solo-lectores">: en juego</span></li>
-<li class="ronda">3<span class="solo-lectores">: pendiente</span></li>
-<li class="ronda">4<span class="solo-lectores">: pendiente</span></li>
-<li class="ronda">5<span class="solo-lectores">: pendiente</span></li>
+
+      <li th:each="ronda : ${#numbers.sequence(1, session.numeroRondas)}" th:text="${ronda}" 
+      th:classappend="${ronda == session.rondaActual ? 'ronda-actual' : session.resultadosRondas.size() >=ronda ? session.resultadosRondas[ronda -1] == 'GANADA' ? 'ronda-ganada' : session.resultadosRondas[ronda -1] == 'PERDIDA' ? 'ronda-perdida' : session.resultadosRondas[ronda -1] == 'EMPATE' ? 'ronda-empate' : '' : ''}"></li>
+      
 </ol>
 </section>
       
@@ -66,104 +65,62 @@
 <div class="area-combate" id="zona-juego"><section aria-labelledby="titulo-mano" class="zona zona-mano">
 <div class="zona-titulo">
 <h2 id="titulo-mano">Elige tu carta</h2>
-<p>Elige una carta &middot; 3 en mano, 4 en el mazo, 1 descartada</p>
+<p th:text="|Elige una carta . ${session.manoJugador.size()} en mano, en el mazo ${session.reservaJugador.size()}|"></p>
 </div>
 <div class="rejilla-mano">
-<form action="#" class="jugada" method="post">
+<form th:action="@{/partida/jugar}" class="jugada" method="post" th:each="criatura : ${session.manoJugador}">
 <!-- Valores de muestra, no son identificadores reales. -->
-<input name="partidaId" type="hidden" value="ejemplo-partida"/>
-<input name="ronda" type="hidden" value="2"/>
-<input name="cartaId" type="hidden" value="5"/>
-<article class="carta es-fuego">
-<span class="carta-coste"><span class="solo-lectores">Coste </span>11</span>
+
+<input name="cartaId" type="hidden" th:value="${criatura.id}"/>
+<article  class="carta"   th:classappend="${criatura.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).FUEGO ? 'es-fuego' : criatura.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).AGUA ? 'es-agua' : 'es-planta'}">
+<span class="carta-coste"> <span class="solo-lectores">Coste</span> <span th:text="${criatura.coste}"></span> </span>
 <header class="carta-cabecera">
-<h3 class="carta-nombre">Zorro Solar</h3>
-<span class="elemento es-fuego">Fuego</span>
+<h3 class="carta-nombre" th:text="${criatura.nombre}"></h3>
+<span  class="elemento" th:classappend="${criatura.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).FUEGO ? 'es-fuego' : criatura.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).AGUA ? 'es-agua' : 'es-planta'}" th:text="${criatura.elemento}"></span>
 </header>
 <div class="carta-imagen">
-<img alt="Zorro Solar" loading="lazy" src="../static/img/criaturas/zorro-solar.webp"/>
+<img th:alt="${criatura.nombre}" loading="lazy" th:src="${criatura.imagen}"/>
 </div>
 <dl class="carta-atributos">
-<div class="atributo-ataque"><dt>Ataque</dt><dd>6</dd></div>
-<div class="atributo-defensa"><dt>Defensa</dt><dd>5</dd></div>
+<div class="atributo-ataque"><dt>Ataque</dt><dd th:text="${criatura.ataque}"></dd></div>
+<div class="atributo-defensa"><dt>Defensa</dt><dd th:text="${criatura.defensa}"></dd></div>
 </dl>
 </article>
 <button class="boton boton-principal boton-ancho" type="submit">Jugar esta carta</button>
 </form>
-<form action="#" class="jugada" method="post">
-<!-- Valores de muestra, no son identificadores reales. -->
-<input name="partidaId" type="hidden" value="ejemplo-partida"/>
-<input name="ronda" type="hidden" value="2"/>
-<input name="cartaId" type="hidden" value="8"/>
-<article class="carta es-agua">
-<span class="carta-coste"><span class="solo-lectores">Coste </span>12</span>
-<header class="carta-cabecera">
-<h3 class="carta-nombre">Sirena de Coral</h3>
-<span class="elemento es-agua">Agua</span>
-</header>
-<div class="carta-imagen">
-<img alt="Sirena de Coral" loading="lazy" src="../static/img/criaturas/sirena-de-coral.webp"/>
-</div>
-<dl class="carta-atributos">
-<div class="atributo-ataque"><dt>Ataque</dt><dd>8</dd></div>
-<div class="atributo-defensa"><dt>Defensa</dt><dd>4</dd></div>
-</dl>
-</article>
-<button class="boton boton-principal boton-ancho" type="submit">Jugar esta carta</button>
-</form>
-<form action="#" class="jugada" method="post">
-<!-- Valores de muestra, no son identificadores reales. -->
-<input name="partidaId" type="hidden" value="ejemplo-partida"/>
-<input name="ronda" type="hidden" value="2"/>
-<input name="cartaId" type="hidden" value="14"/>
-<article class="carta es-planta">
-<span class="carta-coste"><span class="solo-lectores">Coste </span>13</span>
-<header class="carta-cabecera">
-<h3 class="carta-nombre">Lobo de Musgo</h3>
-<span class="elemento es-planta">Planta</span>
-</header>
-<div class="carta-imagen">
-<img alt="Lobo de Musgo" loading="lazy" src="../static/img/criaturas/lobo-de-musgo.webp"/>
-</div>
-<dl class="carta-atributos">
-<div class="atributo-ataque"><dt>Ataque</dt><dd>9</dd></div>
-<div class="atributo-defensa"><dt>Defensa</dt><dd>4</dd></div>
-</dl>
-</article>
-<button class="boton boton-principal boton-ancho" type="submit">Jugar esta carta</button>
-</form>
+
 </div>
 </section><section aria-labelledby="titulo-anterior" class="zona zona-resumen-ronda">
 <div class="zona-titulo">
-<h2 id="titulo-anterior">&Uacute;ltima ronda &middot; 1</h2>
-<span class="etiqueta etiqueta-victoria">Ganada</span>
+<h2 id="titulo-anterior" th:text="|Última ronda ${session.rondaActual - 1}|"></h2>
+<span th:classappend="${session.resultadoRonda == 'GANADA' ? 'etiqueta-victoria' : session.resultadoRonda == 'PERDIDA' ? 'etiqueta-derrota' : 'etiqueta-empate'} "   class="etiqueta" th:text="${session.resultadoRonda}"></span>
 </div>
-<div class="ronda-anterior">
+<div class="ronda-anterior" th:if="${session.ultimaCartaJugador != null}">
 <div>
 <article class="carta es-fuego">
-<span class="carta-coste"><span class="solo-lectores">Coste </span>14</span>
+<span class="carta-coste"><span class="solo-lectores">Coste </span> <span th:text="${session.ultimaCartaJugador.coste}"></span> </span>
 <header class="carta-cabecera">
-<h3 class="carta-nombre">F&eacute;nix Carmes&iacute;</h3>
-<span class="elemento es-fuego">Fuego</span>
+<h3 class="carta-nombre" th:text="${session.ultimaCartaJugador.nombre}"></h3>
+<span class="elemento" th:text="${session.ultimaCartaJugador.elemento}" th:classappend="${session.ultimaCartaJugador.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).FUEGO ? 'es-fuego' : session.ultimaCartaJugador.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).AGUA ? 'es-agua' : 'es-planta'}"></span>
 </header>
 <dl class="carta-atributos">
-<div class="atributo-ataque"><dt>Ataque</dt><dd>9</dd></div>
-<div class="atributo-defensa"><dt>Defensa</dt><dd>5</dd></div>
+<div class="atributo-ataque"><dt>Ataque</dt><dd th:text="${session.ultimaCartaJugador.ataque}"></dd></div>
+<div class="atributo-defensa"><dt>Defensa</dt><dd th:text="${session.ultimaCartaJugador.defensa}"></dd></div>
 </dl>
 </article>
 <p class="dano">Tu carta</p>
 </div>
 <span aria-hidden="true" class="versus">VS</span>
 <div>
-<article class="carta es-planta">
-<span class="carta-coste"><span class="solo-lectores">Coste </span>12</span>
+<article class="carta" th:classappend="${session.ultimaCartaOrdenador.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).FUEGO ? 'es-fuego' : session.ultimaCartaOrdenador.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).AGUA ? 'es-agua' : 'es-planta'}">
+<span class="carta-coste"><span class="solo-lectores">Coste </span> <span th:text="${session.ultimaCartaOrdenador.coste}"></span> </span>
 <header class="carta-cabecera">
-<h3 class="carta-nombre">Espinazo Verde</h3>
-<span class="elemento es-planta">Planta</span>
+<h3 class="carta-nombre" th:text="${session.ultimaCartaOrdenador.nombre}"></h3>
+<span class="elemento" th:text="${session.ultimaCartaOrdenador.elemento}" th:classappend="${session.ultimaCartaOrdenador.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).FUEGO ? 'es-fuego' : session.ultimaCartaOrdenador.elemento == T(com.josema.proyectojuegodecartas.entities.Elemento).AGUA ? 'es-agua' : 'es-planta'}"></span>
 </header>
 <dl class="carta-atributos">
-<div class="atributo-ataque"><dt>Ataque</dt><dd>8</dd></div>
-<div class="atributo-defensa"><dt>Defensa</dt><dd>4</dd></div>
+<div class="atributo-ataque"><dt>Ataque</dt><dd th:text="${session.ultimaCartaOrdenador.ataque}"></dd></div>
+<div class="atributo-defensa"><dt>Defensa</dt><dd th:text="${session.ultimaCartaOrdenador.defensa}"> </dd></div>
 </dl>
 </article>
 <p class="dano">Carta del ordenador</p>
@@ -172,13 +129,20 @@
                No se impone una fórmula de daño o una ventaja elemental concreta. -->
 <div class="tablero calculo">
 <h3>Resoluci&oacute;n de la ronda</h3>
-<p><strong>Ganadora: F&eacute;nix Carmes&iacute;.</strong></p>
-<p>En tu aplicaci&oacute;n, explica aqu&iacute; el resultado aplicando las reglas de combate que hayas definido.</p>
+<p><strong th:text="${session.resultadoRonda}"></strong></p>
+
+<div th:switch="${session.resultadoRonda}">
+      <p th:case="'GANADA'">Has ganado la ronda</p>
+      <p th:case="'PERDIDA'">El ordenador ha ganado la Ronda</p>
+      <p th:case="'EMPATE'">La ronda ha terminado en empate</p>
+</div>
+
+</div>
+
 </div>
 </div>
 </section></div>
 <!-- Mostrar solo cuando haya una ronda resuelta. -->
-
 
 <div class="partida-pie">
 <span>Una carta solo puede jugarse una vez. Comprueba los datos de la partida antes de resolver cada ronda.</span>
@@ -194,7 +158,7 @@
 <footer class="pie">
 <div class="contenedor pie-interior">
 <span>Creature Nexus, edici&oacute;n de aula</span>
-<span>Maqueta HTML: la l&oacute;gica de servidor est&aacute; pendiente de implementar.</span>
+<span>Juego de cartas desarollado con Spring Boot</span>
 </div>
 </footer>
 </body>

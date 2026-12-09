@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +8,9 @@
   <title>Resultado · Creature Nexus</title>
   <!-- Ruta relativa para abrir la maqueta desde la carpeta templates.
        En Spring Boot, la ruta pública es /css/creature-nexus.css. -->
-  <link rel="stylesheet" href="../static/css/creature-nexus.css">
+  <link rel="stylesheet" th:href="@{/css/creature-nexus.css}">
 </head>
+
 <body>
   <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
 
@@ -32,23 +34,33 @@
     <div class="contenedor">
       <!-- Variantes: resultado-victoria («¡Victoria!»), resultado-derrota («Derrota»),
            resultado-empate («Empate»). Datos de ejemplo, no proceden de MySQL. -->
-      <section class="tablero resultado resultado-victoria" aria-labelledby="titulo-resultado">
-        <h1 id="titulo-resultado" class="resultado-banda">¡Victoria!</h1>
-        <p>Alex gana tres rondas frente a una del ordenador. La partida de 5 rondas ha terminado y su resultado se ha guardado en el historial.</p>
+      <section class="tablero resultado"
+        th:classappend="${session.resultadoFinal == T(com.josema.proyectojuegodecartas.entities.Resultado).VICTORIA ? 'resultado-victoria' : session.resultadoFinal == T(com.josema.proyectojuegodecartas.entities.Resultado).DERROTA ? 'resultado-derrota': 'resultado-empate'}"
+        aria-labelledby="titulo-resultado">
+        <h1 id="titulo-resultado" class="resultado-banda" th:text="${session.resultadoFinal}"></h1>
+
+        <p
+          th:text="|${session.alias} ${session.resultadoFinal == T(com.josema.proyectojuegodecartas.entities.Resultado).VICTORIA ? 'gana' : session.resultadoFinal == T(com.josema.proyectojuegodecartas.entities.Resultado).DERROTA ? 'pierde' : 'empata'} ${session.rondasGanadasJugador} rondas frente a ${session.rondasGanadasOrdenador} del ordenador. La partida de ${session.numeroRondas} rondas ha terminado y su resultado se ha guardado en el historial.|">
+        </p>
+
         <div class="marcador-final">
-          <div><span>Alex</span><strong>3</strong></div>
+          <div><span th:text="${session.alias}"></span><strong th:text="${session.rondasGanadasJugador}"></strong></div>
           <strong class="marcador-separador" aria-hidden="true">–</strong>
-          <div><span>Ordenador</span><strong>1</strong></div>
+          <div><span>Ordenador</span><strong th:text="${session.rondasGanadasOrdenador}"></strong></div>
         </div>
         <dl class="datos">
-          <dt>Tipo de partida</dt><dd>Normal · 5 rondas</dd>
-          <dt>Rondas empatadas</dt><dd>1</dd>
-          <dt>Tu mazo</dt><dd>Viajeros del Alba</dd>
-          <dt>Mazo rival</dt><dd>Guardianes del Nexus</dd>
+          <dt>Tipo de partida</dt>
+          <dd th:text="|Normal . ${session.numeroRondas} rondas|"></dd>
+          <dt>Rondas empatadas</dt>
+          <dd th:text="${session.rondasEmpatadas}"></dd>
+          <dt>Tu mazo</dt>
+          <dd th:text="${session.mazo.nombre}"></dd>
+          <dt>Mazo rival</dt>
+          <dd th:text="${session.mazoOrdenador.nombre}"></dd>
         </dl>
         <div class="resultado-acciones">
-          <a class="boton boton-principal" href="nueva-partida.html">Jugar otra vez</a>
-          <a class="boton" href="historial.html">Ver historial</a>
+          <a class="boton boton-principal" th:href="@{/partida}">Jugar otra vez</a>
+          <a class="boton" th:href="@{/partida/historial}">Ver historial</a>
         </div>
       </section>
     </div>
@@ -62,4 +74,5 @@
     </div>
   </footer>
 </body>
+
 </html>

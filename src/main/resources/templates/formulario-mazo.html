@@ -34,15 +34,15 @@
   <!-- Cabecera común (candidata a fragmento). Solo cambia el enlace con es-actual. -->
   <header class="cabecera">
     <div class="contenedor cabecera-interior">
-      <a class="marca" href="inicio.html">
+      <a class="marca" th:href="@{/}">
         <span class="marca-simbolo" aria-hidden="true"><span></span><span></span><span></span></span>
         Creature Nexus
       </a>
       <nav class="nav-principal" aria-label="Navegación principal">
-        <a class="nav-enlace" href="cartas.html">Cartas</a>
-        <a class="nav-enlace es-actual" href="mazos.html" aria-current="page">Mazos</a>
-        <a class="nav-enlace" href="nueva-partida.html">Jugar</a>
-        <a class="nav-enlace" href="historial.html">Historial</a>
+        <a class="nav-enlace" th:href="@{/cartas}">Cartas</a>
+        <a class="nav-enlace es-actual" th:href="@{/mazos}" aria-current="page">Mazos</a>
+        <a class="nav-enlace" th:href="@{/partida}">Jugar</a>
+        <a class="nav-enlace" th:href="@{/partida/historial}">Historial</a>
       </nav>
     </div>
   </header>
@@ -52,10 +52,11 @@
       <div class="encabezado">
         <div>
           <ol class="migas">
-            <li><a href="mazos.html">Mazos</a></li>
+            <li><a th:href="@{/mazos}">Mazos</a></li>
             <li aria-current="page">Nuevo mazo</li>
           </ol>
           <h1>Nuevo mazo</h1>
+          <h2 class="mensaje-error" th:if="${mensaje != null}" th:text="${mensaje}"></h2>
           <p>En edición, cargar el nombre actual y marcar las cartas que ya forman parte del mazo.</p>
         </div>
       </div>
@@ -67,11 +68,13 @@
             <p>Ejemplo: el coste total es de 104 puntos y el máximo es 100.</p>
           </div>
 
-          <form th:action="@{/mazos/guardar}" method="post" th:object="${mazo}" novalidate>
+          <form th:action="${mazo.id == null} ? @{/mazos/guardar} : @{/mazos/editar}" method="post" th:object="${mazo}" novalidate>
             <div class="campo-grupo">
               <label for="nombre">Nombre del mazo</label>
               <input class="campo" type="text" th:field="*{nombre}" maxlength="80" aria-describedby="error-nombre">
               <p class="error-campo" id="error-nombre" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+
+              <input type="text" hidden th:field="*{id}"></input>
             </div>
 
             <!-- Si la selección no es válida, añadir es-invalido al fieldset y mostrar #error-cartas. -->
@@ -85,7 +88,7 @@
 
               <div class="lista-opciones">
                 <label class="opcion" th:each="criatura : ${criaturas}" th:classappend="${criatura.elemento == 'FUEGO'} ? 'es-fuego' : (${criatura.elemento == 'AGUA'} ? 'es-agua' : 'es-planta')">
-                  <input type="checkbox" name="cartaIds" th:value="${criatura.id}">
+                  <input type="checkbox" name="cartaIds" th:value="${criatura.id}" th:checked="${mazo.criaturas.contains(criatura)}">
 
                   <span class="opcion-nombre">
                     <img th:src="${criatura.imagen}">
@@ -104,6 +107,7 @@
               </div>
 
               <p class="error-campo" id="error-cartas" hidden>Ejemplo: has marcado 7 cartas; deben ser 8.</p>
+
             </fieldset>
 
             <div class="form-acciones">

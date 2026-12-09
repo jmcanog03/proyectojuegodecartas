@@ -7,7 +7,7 @@
   <title>Inicio · Creature Nexus</title>
   <!-- Ruta relativa para abrir la maqueta desde la carpeta templates.
        En Spring Boot, la ruta pública es /css/creature-nexus.css. -->
-  <link rel="stylesheet" href="../static/css/creature-nexus.css">
+  <link rel="stylesheet" th:href="@{/css/creature-nexus.css}">
 </head>
 <body>
   <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
@@ -15,15 +15,15 @@
   <!-- Cabecera común (candidata a fragmento). Solo cambia el enlace con es-actual. -->
   <header class="cabecera">
     <div class="contenedor cabecera-interior">
-      <a class="marca" href="inicio.html">
+      <a class="marca"  th:href="@{/}">
         <span class="marca-simbolo" aria-hidden="true"><span></span><span></span><span></span></span>
         Creature Nexus
       </a>
       <nav class="nav-principal" aria-label="Navegación principal">
-        <a class="nav-enlace" href="cartas.html">Cartas</a>
-        <a class="nav-enlace" href="mazos.html">Mazos</a>
-        <a class="nav-enlace" href="nueva-partida.html">Jugar</a>
-        <a class="nav-enlace" href="historial.html">Historial</a>
+        <a class="nav-enlace"  th:href="@{/cartas}">Cartas</a>
+        <a class="nav-enlace" th:href="@{/mazos}">Mazos</a>
+        <a class="nav-enlace" th:href="@{/partida}">Jugar</a>
+        <a class="nav-enlace" th:href="@{/partida/historial}">Historial</a>
       </nav>
     </div>
   </header>
@@ -35,8 +35,9 @@
           <h1 id="titulo-pagina">Ocho criaturas. Tú eliges la partida.</h1>
           <p>Construye un mazo de Fuego, Agua y Planta y enfréntate al ordenador en partidas de 3, 5 o 7 rondas. Gana quien consiga más victorias por ronda.</p>
           <div class="portada-acciones">
-            <a class="boton boton-principal" href="nueva-partida.html">Jugar una partida</a>
-            <a class="boton" href="mazos.html">Crear un mazo</a>
+            <a class="boton boton-principal" th:href="@{/partida}">Jugar una partida</a>
+            <a class="boton" th:href="@{/mazos/formulario}">Crear un mazo</a>
+            <a class="boton" th:href="@{/reglas}">Reglas para jugar una partida</a>
           </div>
         </div>
         <!-- Tres cartas de muestra: el mismo componente que en el catálogo. -->
@@ -48,7 +49,7 @@
               <span class="elemento es-agua">Agua</span>
             </header>
             <div class="carta-imagen">
-              <img src="../static/img/criaturas/leviatan-azul.webp" alt="Leviatán Azul" loading="lazy">
+              <img th:src="@{/img/criaturas/leviatan-azul.webp}" alt="Leviatán Azul" loading="lazy">
             </div>
             <dl class="carta-atributos">
               <div class="atributo-ataque"><dt>Ataque</dt><dd>9</dd></div>
@@ -62,7 +63,7 @@
               <span class="elemento es-fuego">Fuego</span>
             </header>
             <div class="carta-imagen">
-              <img src="../static/img/criaturas/dragon-igneo.webp" alt="Dragón Ígneo" loading="lazy">
+              <img th:src="@{/img/criaturas/dragon-igneo.webp}" alt="Dragón Ígneo" loading="lazy">
             </div>
             <dl class="carta-atributos">
               <div class="atributo-ataque"><dt>Ataque</dt><dd>9</dd></div>
@@ -76,7 +77,7 @@
               <span class="elemento es-planta">Planta</span>
             </header>
             <div class="carta-imagen">
-              <img src="../static/img/criaturas/ent-ancestral.webp" alt="Ent Ancestral" loading="lazy">
+              <img th:src="@{/img/criaturas/ent-ancestral.webp}" alt="Ent Ancestral" loading="lazy">
             </div>
             <dl class="carta-atributos">
               <div class="atributo-ataque"><dt>Ataque</dt><dd>4</dd></div>
@@ -105,10 +106,10 @@
 
       <nav class="seccion" aria-label="Secciones">
         <ul class="menu-juego">
-          <li><a href="cartas.html"><strong>Cartas</strong><span>Las 18 criaturas del juego. Crea nuevas y edita las que no estén en ningún mazo.</span></a></li>
-          <li><a href="mazos.html"><strong>Mazos</strong><span>Los mazos del ordenador y los tuyos.</span></a></li>
-          <li><a href="nueva-partida.html"><strong>Jugar</strong><span>Elige tu mazo y disputa 3, 5 o 7 rondas.</span></a></li>
-          <li><a href="historial.html"><strong>Historial</strong><span>Resultados de las partidas terminadas.</span></a></li>
+          <li><a th:href="@{/cartas}"><strong>Cartas</strong><span>Las 18 criaturas del juego. Crea nuevas y edita las que no estén en ningún mazo.</span></a></li>
+          <li><a th:href="@{/mazos}"><strong>Mazos</strong><span>Los mazos del ordenador y los tuyos.</span></a></li>
+          <li><a th:href="@{/partida}"><strong>Jugar</strong><span>Elige tu mazo y disputa 3, 5 o 7 rondas.</span></a></li>
+          <li><a th:href="@{/partida/historial}"><strong>Historial</strong><span>Resultados de las partidas terminadas.</span></a></li>
         </ul>
       </nav>
 
@@ -142,7 +143,7 @@
   <footer class="pie">
     <div class="contenedor pie-interior">
       <span>Creature Nexus, edición de aula</span>
-      <span>Maqueta HTML: la lógica de servidor está pendiente de implementar.</span>
+      <span>Juego de cartas desarrollado con Spring Boot</span>
     </div>
   </footer>
 </body>
