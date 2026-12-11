@@ -99,4 +99,8 @@ public class CriaturaService {
         }
     }
 
+    public List<Criatura> filtrarAtaqueMinimo(Integer ataque){
+        return criaturarepo.filtroAtaqueMinimo(ataque);
+    }
+
 }

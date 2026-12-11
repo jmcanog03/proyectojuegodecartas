@@ -191,4 +191,22 @@ public class MazoService {
 
     }
 
+    public void copiarMazo(Long mazoId){
+        Optional<Mazo> mazoOriginal = mazorepo.findById(mazoId);
+
+        if(mazoOriginal.isPresent()){
+            Mazo mazo = mazoOriginal.get();
+
+            Mazo mazoCopia = new Mazo();
+
+            mazoCopia.setNombre("Copia" + mazo.getNombre());
+
+            mazoCopia.setCriaturas(mazo.getCriaturas());
+
+            mazoCopia.setPredefinido(mazo.getPredefinido());
+
+            mazorepo.save(mazoCopia);
+        }
+    }
+
 }

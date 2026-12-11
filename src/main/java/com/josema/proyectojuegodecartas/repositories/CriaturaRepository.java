@@ -26,4 +26,13 @@ public interface CriaturaRepository  extends JpaRepository <Criatura,Long>{
         ORDER BY c.elemento
     """)
     List<Criatura> obtenerCriaturas();
+
+
+    @Query ("""
+            SELECT c FROM Criatura c
+
+            WHERE c.ataque > :ataque
+    """)
+
+    List<Criatura> filtroAtaqueMinimo(@Param ("ataque") Integer ataque);
 }

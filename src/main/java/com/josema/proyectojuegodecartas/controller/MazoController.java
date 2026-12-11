@@ -175,4 +175,18 @@ public class MazoController {
         return "redirect:/mazos";
     }
 
+
+     @PostMapping("/copiar")
+    public String postCopiar(@RequestParam (required = true) Long mazoId) {
+    
+
+        if(mazoId != null){
+            mazoserv.copiarMazo(mazoId);
+        }
+
+   
+    
+        return "redirect:/mazos";
+    }
+
 }

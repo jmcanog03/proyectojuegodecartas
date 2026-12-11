@@ -91,6 +91,10 @@
               <progress th:attr="value=${mapacoste[mazo.id]}" max="100"> Coste del mazo</progress>
             </div>
 
+          <!-- <div>
+              <p th:text="${mazo.fechaCreacion}"></p>
+            </div> -->
+
             <details class="mazo-cartas">
               <summary>Ver las cartas</summary>
               <ul>
@@ -111,6 +115,12 @@
               <form th:action="@{/mazos/eliminar/{id}(id = ${mazo.id})}" method="post">
                 <button class="boton boton-peq boton-peligro" type="submit">Eliminar</button>
               </form>
+
+              <form th:action="@{/mazos/copiar}" method="post">
+                  <input  th:value="${mazo.id}" name="mazoId" type="hidden">
+                  <button type="submit">Duplicar mazo</button>
+              </form>
+
             </div>
           </article>
         </div>

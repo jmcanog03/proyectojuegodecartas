@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Controller;
@@ -40,8 +41,14 @@ public class CriaturaController {
     private CriaturaService criaserv;
 
     @GetMapping("")
-    public String filtrarElemento(@RequestParam(required = false) String tipo, Model model) {
+    public String filtrarElemento(@RequestParam(required = false) String tipo, @RequestParam (required = false) Integer ataque ,Model model) {
         model.addAttribute("tipo", tipo);
+
+        List<Criatura> criaturas = criaserv.filtrarAtaqueMinimo(ataque);
+
+        if(ataque != null){
+            model.addAttribute("criaturas", criaturas);
+        }
 
         if (tipo == null) {
             model.addAttribute("criaturas", criaserv.obtenerCriaturas());
@@ -52,6 +59,9 @@ public class CriaturaController {
         return "cartas";
 
     }
+
+   
+    
 
     @GetMapping("/formulario")
     public String getFormularioCriaturas(Model model) {
@@ -126,5 +136,7 @@ public class CriaturaController {
 
         return "redirect:/cartas";
     }
+
+    
 
 }

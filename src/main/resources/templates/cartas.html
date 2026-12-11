@@ -62,6 +62,12 @@
           <a th:classappend="${tipo == 'agua'} ? 'es-actual' : '' " th:href="@{/cartas?tipo=agua}"><span class="elemento es-agua">Agua</span></a>
           <a th:classappend="${tipo == 'planta'} ? 'es-actual' : '' " th:href="@{/cartas?tipo=planta}"><span class="elemento es-planta">Planta</span></a>
         </nav>
+
+        <form th:action="@{/cartas}" method="get">
+              <input type="number" name="ataque">
+              <button type="submit">Buscar ataque minimo</button>
+        </form>
+       
         <span class="recuento">Mostrando 6 de 18 criaturas (muestra estática)</span>
       </div>
 

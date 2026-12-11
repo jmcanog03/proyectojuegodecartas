@@ -1,5 +1,6 @@
 package com.josema.proyectojuegodecartas.entities;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +16,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -24,7 +26,7 @@ import lombok.ToString;
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-
+@Builder 
 @Table (name = "mazo")
 public class Mazo {
     
@@ -41,6 +43,13 @@ public class Mazo {
     @NotNull 
     private Boolean predefinido = false;
     
+
+    // @Builder.Default
+    // @NotNull
+    // @Column (nullable = true)
+    // private LocalDateTime fechaCreacion = LocalDateTime.now();
+
+
     @ManyToMany  
     @JoinTable (
         name = "mazo_criatura",
@@ -48,6 +57,7 @@ public class Mazo {
         inverseJoinColumns = @JoinColumn (name = "criatura_id")
     )
 
+    
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<Criatura> criaturas = new ArrayList<>();
