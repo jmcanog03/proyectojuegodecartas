@@ -42,12 +42,15 @@ public class Historial {
     @NotBlank 
     private String mazoRival;
 
+  
     private int rondasPartida;
 
     private int rondasGanadasJugador;
 
+ 
     private int rondasGanadasOrdenador;
 
+    
     private int rondasEmpatadas;
 
     @NotNull 
