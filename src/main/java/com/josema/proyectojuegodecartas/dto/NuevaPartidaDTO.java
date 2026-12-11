@@ -2,6 +2,7 @@ package com.josema.proyectojuegodecartas.dto;
 
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -12,8 +13,10 @@ public class NuevaPartidaDTO {
     @Size(max = 50)
     private String alias;
 
+    @NotNull
     private Long mazoId;
 
+    @NotNull
     private Integer numeroRondas;
 
     @AssertTrue (message = "La partida debe tener 3 , 5 o 7 rondas")

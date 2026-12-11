@@ -56,7 +56,7 @@
                 <label for="nombre">Nombre</label>
                 <input class="campo" th:field="*{nombre}" type="text" maxlength="100" aria-describedby="ayuda-nombre error-nombre">
                 <p class="ayuda" id="ayuda-nombre">Debe ser único.</p>
-                <p class="error-campo" id="error-nombre" hidden>Ejemplo: ya existe una criatura con ese nombre.</p>
+                <p class="error-campo" id="error-nombre" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
               </div>
               <div class="campo-grupo">
                 <label for="tipoId">Elemento</label>
@@ -66,7 +66,7 @@
                   <option th:value="AGUA">Agua</option>
                   <option th:value="PLANTA">Planta</option>
                 </select>
-                <p class="error-campo" id="error-tipo" hidden>Ejemplo: selecciona un elemento.</p>
+                 <p class="error-campo" id="error-tipo" th:if="${#fields.hasErrors('elemento')}" th:errors="*{elemento}"></p>
               </div>
             </div>
 
@@ -76,13 +76,13 @@
                 <label for="ataque">Ataque</label>
                 <input class="campo" th:field="*{ataque}"   type="number" min="1" max="10" step="1" aria-describedby="ayuda-ataque error-ataque">
                 <p class="ayuda" id="ayuda-ataque">Entre 1 y 10.</p>
-                <p class="error-campo" id="error-ataque" hidden>Ejemplo: el ataque debe estar entre 1 y 10.</p>
+                 <p class="error-campo" id="error-ataque" th:if="${#fields.hasErrors('ataque')}" th:errors="*{ataque}"></p>
               </div>
               <div class="campo-grupo">
                 <label for="defensa">Defensa</label>
                 <input class="campo"  th:field="*{defensa}" type="number" min="1" max="10" step="1" aria-describedby="ayuda-defensa error-defensa">
                 <p class="ayuda" id="ayuda-defensa">Entre 1 y 10.</p>
-                <p class="error-campo" id="error-defensa" hidden>Ejemplo: la defensa debe estar entre 1 y 10.</p>
+                 <p class="error-campo" id="error-defensa" th:if="${#fields.hasErrors('defensa')}" th:errors="*{defensa}"></p>
               </div>
             </div>
 
@@ -90,7 +90,7 @@
               <label for="imagenArchivo">Imagen</label>
               <input class="campo" id="imagenArchivo" name="imagenArchivo" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-describedby="ayuda-imagen error-imagen">
               <p class="ayuda" id="ayuda-imagen">Imagen opcional (JPG o PNG, máximo 1 MB). Si no subes ninguna al crear, se utilizará la ilustración predeterminada del elemento elegido. En edición, si no subes otra, se conservará la imagen actual.</p>
-              <p class="error-campo" id="error-imagen" hidden>Ejemplo: el archivo debe ser JPG o PNG.</p>
+              
             </div>
 
             <div class="form-acciones">

@@ -49,7 +49,7 @@
               <label for="alias">Tu alias</label>
               <input class="campo" th:field="*{alias}"  type="text" id="alias" name="alias" maxlength="50" autocomplete="nickname" aria-describedby="ayuda-alias error-alias">
               <p class="ayuda" id="ayuda-alias">Aparecerá en el resultado y en el historial.</p>
-              <p class="error-campo" id="error-alias" hidden>Indica un alias.</p>
+              <p class="error-campo" id="error-alias" th:if="${#fields.hasErrors('alias')}" th:errors="*{alias}"></p>
             </div>
             <div class="campo-grupo">
               <label for="mazoId">Tu mazo</label>
@@ -59,7 +59,7 @@
                 <option th:each="mazo : ${mazos}" th:value="${mazo.id}" th:text="${mazo.nombre}"></option>
               </select>
               <p class="ayuda" id="ayuda-mazo">Solo aparecen tus mazos personales.</p>
-              <p class="error-campo" id="error-mazo" hidden>Elige un mazo válido.</p>
+              <p class="error-campo" id="error-mazo" th:if="${#fields.hasErrors('mazoId')}" th:errors="*{mazoId}"></p>
             </div>
             <div class="campo-grupo">
               <label for="numeroRondas">Tipo de partida</label>
@@ -69,7 +69,7 @@
                 <option value="7">Partida larga · 7 rondas</option>
               </select>
               <p class="ayuda" id="ayuda-rondas">Podrás elegir la duración de cada nueva partida.</p>
-              <p class="error-campo" id="error-rondas" hidden>Selecciona 3, 5 o 7 rondas.</p>
+              <p class="error-campo" id="error-rondas" th:if="${#fields.hasErrors('numeroRondasValido')}" th:errors="*{numeroRondasValido}"></p>
             </div>
             <div class="form-acciones">
               <a class="boton" th:href="@{/mazos}">Ver mis mazos</a>
@@ -102,7 +102,7 @@
   <footer class="pie">
     <div class="contenedor pie-interior">
       <span>Creature Nexus, edición de aula</span>
-      <span>Maqueta HTML: la lógica de servidor está pendiente de implementar.</span>
+      <span>Juego de cartas desarollado con Spring Boot</span>
     </div>
   </footer>
 </body>

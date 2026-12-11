@@ -12,6 +12,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import lombok.AllArgsConstructor;
@@ -26,6 +27,9 @@ import com.josema.proyectojuegodecartas.entities.Criatura;
 import com.josema.proyectojuegodecartas.entities.Elemento;
 import com.josema.proyectojuegodecartas.repositories.CriaturaRepository;
 import com.josema.proyectojuegodecartas.services.CriaturaService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -56,9 +60,15 @@ public class CriaturaController {
     }
 
     @PostMapping("/guardar")
-    public String postGuardar(@ModelAttribute("criatura") Criatura criatura, Model model,
+    public String postGuardar(@Valid @ModelAttribute("criatura") Criatura criatura, BindingResult result, Model model,
             @RequestParam("imagenArchivo") MultipartFile imagenArchivo,
             RedirectAttributes redirect) throws IOException {
+
+        if (result.hasErrors()) {
+
+            model.addAttribute("criatura", criatura);
+            return "formulario-carta";
+        }
 
         if (!imagenArchivo.isEmpty()) {
             String nombreimagen = imagenArchivo.getOriginalFilename();
@@ -97,7 +107,7 @@ public class CriaturaController {
 
         if (criaturabuscada.isPresent()) {
             model.addAttribute("criatura", criaturabuscada.get());
-        }else{
+        } else {
             return "redirect:/cartas";
         }
 
@@ -105,11 +115,16 @@ public class CriaturaController {
     }
 
     @PostMapping("/editar")
-    public String postEditarCriaturas(@ModelAttribute Criatura criatura, @RequestParam MultipartFile  imagenArchivo) {
-        
+    public String postEditarCriaturas(@Valid @ModelAttribute Criatura criatura, BindingResult result,
+            @RequestParam MultipartFile imagenArchivo, Model model) {
+
+        if (result.hasErrors()) {
+            return "formulario-carta";
+        }
+
         criaserv.editarCriatura(criatura, imagenArchivo);
-        
+
         return "redirect:/cartas";
     }
-    
+
 }

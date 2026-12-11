@@ -88,7 +88,7 @@
 
               <div class="lista-opciones">
                 <label class="opcion" th:each="criatura : ${criaturas}" th:classappend="${criatura.elemento == 'FUEGO'} ? 'es-fuego' : (${criatura.elemento == 'AGUA'} ? 'es-agua' : 'es-planta')">
-                  <input type="checkbox" name="cartaIds" th:value="${criatura.id}" th:checked="${mazo.criaturas.contains(criatura)}">
+                  <input type="checkbox" name="cartaIds" th:value="${criatura.id}" th:checked="${cartaIds !=null ? cartaIds.contains(criatura.id) : mazo.criaturas.contains(criatura)}">
 
                   <span class="opcion-nombre">
                     <img th:src="${criatura.imagen}">

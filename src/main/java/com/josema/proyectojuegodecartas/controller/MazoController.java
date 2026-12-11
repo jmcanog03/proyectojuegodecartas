@@ -10,6 +10,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -24,6 +25,7 @@ import com.josema.proyectojuegodecartas.entities.Elemento;
 import com.josema.proyectojuegodecartas.entities.Mazo;
 import com.josema.proyectojuegodecartas.services.MazoService;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -70,8 +72,16 @@ public class MazoController {
     }
 
     @PostMapping("/guardar")
-    public String postGuardarMazo(@ModelAttribute Mazo mazo, @RequestParam List<Long> cartaIds,
+    public String postGuardarMazo(@Valid @ModelAttribute Mazo mazo, BindingResult result,
+            @RequestParam List<Long> cartaIds,
             RedirectAttributes redirect, Model model) {
+
+        if (result.hasErrors()) {
+            model.addAttribute("cartaIds", cartaIds);
+            model.addAttribute("criaturas", criaturaserv.obtenerCriaturas());
+            return "formulario-mazo";
+
+        }
 
         for (Long id : cartaIds) {
             Optional<Criatura> criatura = criaturaserv.obtenerCriaturasId(id);
@@ -138,21 +148,29 @@ public class MazoController {
     }
 
     @PostMapping("/editar")
-    public String postEditarMazo(@ModelAttribute Mazo mazo, @RequestParam (required = false) List<Long> cartaIds,RedirectAttributes redirect,Model model) {
+    public String postEditarMazo(@Valid @ModelAttribute Mazo mazo, BindingResult result,
+            @RequestParam(required = false) List<Long> cartaIds,
+            RedirectAttributes redirect, Model model) {
 
-       if(mazoserv.modificarMazo(mazo.getId(), mazo.getNombre(),cartaIds)){
+        if (result.hasErrors()) {
+            model.addAttribute("mazo", mazo);
+            model.addAttribute("cartaIds", cartaIds);
+            model.addAttribute("criaturas", criaturaserv.obtenerCriaturas());
+            return "formulario-mazo";
+
+        }
+
+        if (mazoserv.modificarMazo(mazo.getId(), mazo.getNombre(), cartaIds)) {
             redirect.addFlashAttribute("mensaje", "Edicion correcta");
-       }else{
-          model.addAttribute("mensaje", "Sigue las reglas del mazo");
-          model.addAttribute("criaturas", criaturaserv.obtenerCriaturas());
-          Optional<Mazo> mazoOriginal = mazoserv.getMazoID(mazo.getId());
+        } else {
+            model.addAttribute("mensaje", "Sigue las reglas del mazo");
+            model.addAttribute("criaturas", criaturaserv.obtenerCriaturas());
+            model.addAttribute("mazo",mazo);
+            model.addAttribute("cartaIds", cartaIds);
 
-          if(mazoOriginal.isPresent()){
-            model.addAttribute("mazo", mazoOriginal.get());
-          }
-          
-          return "formulario-mazo";
-       }
+
+            return "formulario-mazo";
+        }
 
         return "redirect:/mazos";
     }
